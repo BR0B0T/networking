@@ -15,7 +15,14 @@ def producer():
             "message_id": message_id,
             "created_ns": time.perf_counter_ns()
         }
+        put_start_ns = time.perf_counter_ns()
         message_queue.put(message)
+        put_elapsed_ns = (time.perf_counter_ns() - put_start_ns)
+        print(
+            f"[Producer] Message {message_id} | "
+            f"Put duration: {put_elapsed_ns / 1e6:.4f} ms | "
+            f"Queue depth: {message_queue.qsize()}"
+        )
         print(
             f"[Producer] Submitted: {message_id}"
         )
