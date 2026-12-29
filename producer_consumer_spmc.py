@@ -4,7 +4,7 @@ import time
 import statistics
 
 NUM_MESSAGES   = 30
-NUM_CONSUMERS  = 3
+NUM_CONSUMERS  = 8
 QUEUE_CAPACITY = 5
 
 PRODUCER_DELAY = 0.1
