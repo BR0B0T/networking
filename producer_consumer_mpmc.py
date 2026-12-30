@@ -4,7 +4,7 @@ import time
 import statistics
 
 NUM_PRODUCERS = 3
-NUM_CONSUMERS = 3
+NUM_CONSUMERS = 5
 
 MESSAGES_PER_PRODUCER = 20
 QUEUE_CAPACITY = 10
@@ -23,6 +23,12 @@ consumer_results = [[] for _ in range(NUM_CONSUMERS)]
 
 
 def producer(producer_id):
+
+    time.sleep(
+        producer_id * PRODUCER_DELAY / NUM_PRODUCERS
+    )
+
+    local_results = []
     local_results = []
     for message_id in range(
         1, MESSAGES_PER_PRODUCER + 1
